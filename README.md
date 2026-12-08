@@ -13,7 +13,7 @@ Code that is written against Point-Free's library builds against this one by cha
 | `ConcurrencyExtrasTestSupport`: `.taskLocal` | Point-Free's code |
 
 ```swift
-.package(url: "https://github.com/rule-empire/pointfreeco-swift-concurrency-extras", branch: "main")
+.package(url: "https://github.com/rule-consortium/pointfreeco-swift-concurrency-extras", branch: "main")
 
 .product(name: "ConcurrencyExtras", package: "pointfreeco-swift-concurrency-extras")
 ```
