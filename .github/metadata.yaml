@@ -1,5 +1,0 @@
-description: "Point-Free's swift-concurrency-extras API over rule.codes, as a drop-in replacement."
-homepage: "https://rule.codes"
-class: fork
-upstream: "https://github.com/pointfreeco/swift-concurrency-extras"
-matches: "1.4.3"
