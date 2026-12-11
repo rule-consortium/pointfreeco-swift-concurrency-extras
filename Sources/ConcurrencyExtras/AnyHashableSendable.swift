@@ -1,31 +1,17 @@
-/// A type-erased hashable, sendable value.
-///
-/// A sendable version of `AnyHashable` that is useful in working around the limitation that an
-/// existential `any Hashable` does not conform to `Hashable`.
-public struct AnyHashableSendable: Hashable, Sendable {
+@frozen public struct AnyHashableSendable: Hashable, Sendable {
     public let base: any Hashable & Sendable
 
-    /// Creates a type-erased hashable, sendable value that wraps the given instance.
     @_disfavoredOverload
     public init(_ base: any Hashable & Sendable) {
         self.init(base)
     }
 
-    /// Creates a type-erased hashable, sendable value that wraps the given instance.
     public init(_ base: some Hashable & Sendable) {
         if let base = base as? AnyHashableSendable {
             self = base
         } else {
             self.base = base
         }
-    }
-
-    public static func == (lhs: Self, rhs: Self) -> Bool {
-        AnyHashable(lhs.base) == AnyHashable(rhs.base)
-    }
-
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(base)
     }
 }
 
@@ -74,5 +60,16 @@ extension AnyHashableSendable: ExpressibleByIntegerLiteral {
 extension AnyHashableSendable: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(value)
+    }
+}
+
+extension AnyHashableSendable {
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        AnyHashable(lhs.base) == AnyHashable(rhs.base)
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(base)
     }
 }

@@ -1,16 +1,3 @@
-/// A generic wrapper for turning any non-`Sendable` type into a `Sendable` one, in an unchecked
-/// manner.
-///
-/// Sometimes we need to use types that should be sendable but have not yet been audited for
-/// sendability. If we feel confident that the type is truly sendable, and we don't want to blanket
-/// disable concurrency warnings for a module via `@preconcurrency import`, then we can selectively
-/// make that single type sendable by wrapping it in `UncheckedSendable`.
-///
-/// > Note: By wrapping something in `UncheckedSendable` you are asking the compiler to trust you
-/// > that the type is safe to use from multiple threads, and the compiler cannot help you find
-/// > potential race conditions in your code.
-///
-/// To synchronously isolate a value with a lock, see ``LockIsolated``.
 #if swift(>=5.10)
     @available(iOS, deprecated: 9999, message: "Use 'nonisolated(unsafe) let', instead.")
     @available(
@@ -26,13 +13,9 @@
 #endif
 @dynamicMemberLookup
 @propertyWrapper
-public struct UncheckedSendable<Value>: @unchecked Sendable {
-    /// The unchecked value.
+@frozen public struct UncheckedSendable<Value>: @unchecked Sendable {
     public var value: Value
 
-    /// Initializes unchecked sendability around a value.
-    ///
-    /// - Parameter value: A value to make sendable in an unchecked way.
     public init(_ value: Value) {
         self.value = value
     }
